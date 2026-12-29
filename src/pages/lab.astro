@@ -1,0 +1,331 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="FAFO Lab Architecture"
+  description="Current Dec 2026 architecture of the FAFO Lab: single-node Mac Pro Proxmox VE hypervisor with 480 GB ECC RAM, dual Intel Arc Pro B70 GPUs running b-line at 319 tok/s, 10G jumbo storage fabric, nightly WoL PBS backups, and zero open WAN ports."
+>
+  <section class="lab-hero">
+    <div class="eyebrow">FAFO LAB · UPDATED DECEMBER 2026</div>
+    <h1>One Mac Pro, Dual Arc Pro B70s, 319 tok/s — and Zero Open Ports</h1>
+    <p class="lede">
+      In July 2026 the lab was three loud towers: a Dell hypervisor plus two 2019 Mac Pros stitching six GPUs
+      together over a 25G link. Today the entire lab — Proxmox VE, Active Directory, ConfigMgr, self-hosted DevSecOps,
+      and local AI coding inference — runs on <strong>one consolidated Mac Pro</strong> with a sleeping backup server
+      that wakes itself at 02:50 AM.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/blog/fafo-lab-2-single-mac-pro-bline/">Read the FAFO Lab 2.0 write-up →</a>
+      <a class="btn" href="/blog/wipebench-3-zero-winpe-cross-platform-kiosk/">WipeBench 3.0 Bench</a>
+      <a class="btn" href="/projects/">Open-Source Projects</a>
+    </div>
+  </section>
+
+  <section class="stat-grid" aria-label="Lab highlights">
+    <div class="stat-card">
+      <span class="stat-val">319 tok/s</span>
+      <span class="stat-label">Live Production Forge</span>
+      <span class="stat-sub">Qwen4-35B-A3B int8 + DFlash2 (371 tok/s int4)</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-val">480 GB</span>
+      <span class="stat-label">DDR4-2933 ECC RAM</span>
+      <span class="stat-sub">Single MacPro7,1 · 24c/48t Xeon · 768 GB ready</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-val">64 GB</span>
+      <span class="stat-label">Dual Arc Pro B70 VRAM</span>
+      <span class="stat-sub">Power-capped 200 W each · TP2 over PLX peer</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-val">0</span>
+      <span class="stat-label">Open WAN Ports</span>
+      <span class="stat-sub">Cloudflare Tunnel + Entra SSO + WireGuard</span>
+    </div>
+  </section>
+
+  <section class="diagram-block">
+    <h2>Current Network &amp; Compute Topology</h2>
+    <p class="muted">
+      House traffic and lab traffic stay strictly isolated on separate VLANs. Storage and backup bursts ride
+      dedicated 10G MTU-9000 MikroTik CRS305 switches so nightly backups never touch the home network.
+    </p>
+    <figure class="diagram-frame">
+      <img
+        src="/images/lab/fafo-lab-topology.svg"
+        alt="FAFO Lab consolidated single-node architecture diagram showing Cloudflare Zero Trust, UDM Pro Max, UniFi switching, MikroTik 10G jumbo fabric, AI3 Mac Pro Proxmox VE hypervisor with dual Intel Arc Pro B70 GPUs, nightly WoL PBS backups, APC Smart-UPS 2200, and WipeBench 3.0 bench"
+      />
+    </figure>
+  </section>
+
+  <section>
+    <h2>Hardware Inventory</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Role</th>
+          <th>Platform</th>
+          <th>Specs &amp; Storage</th>
+          <th>Key Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>AI3 (Sole Hypervisor + AI)</strong></td>
+          <td>2019 Mac Pro (MacPro7,1)</td>
+          <td>Xeon W-3265M (24c/48t) · 480 GB DDR4-2933 ECC · Dell BOSS-S1 RAID1 boot (2× 120 GB) · 4 TB Apple NVMe thin pool (3.57 TiB) · 2× Intel Arc Pro B70 32 GB</td>
+          <td>Proxmox VE 9.2 (kernel 6.17 pinned for PLX BARs), B70s power-capped at 200 W via systemd/udev, ConnectX-4 Lx 25G/10G SFP28</td>
+        </tr>
+        <tr>
+          <td><strong>PBS (Backup Server)</strong></td>
+          <td>Dell Precision 5820</td>
+          <td>Xeon W-2133 · 128 GB RAM · 512 GB NVMe boot · 4× 2 TB HDD pool · Dual 10G Intel 82599 SFP+</td>
+          <td>Sleeps by day; wakes nightly via WoL at 02:50 over 10G MTU-9000 fabric for deduplicated VM/LXC + host `/etc` backups</td>
+        </tr>
+        <tr>
+          <td><strong>Core Network &amp; Fabric</strong></td>
+          <td>UniFi + MikroTik</td>
+          <td>UDM Pro Max · USW Pro Max 16 Core · USW Flex 2.5G PoE · 2× MikroTik CRS305-1G-4S+</td>
+          <td>Segmented Lab VLAN, MAC DHCP reservations, AD DNS, dumb hardware-offloaded 10G MTU-9000 storage switches (9.92 Gbps line rate)</td>
+        </tr>
+        <tr>
+          <td><strong>Power Protection</strong></td>
+          <td>APC Smart-UPS 2200</td>
+          <td>Rack-2 UPS (~360 W normal load covering AI3, PBS &amp; Rack-2 switches)</td>
+          <td>Hardened NMC monitored read-only via NUT on AI3 (monitor-first policy after an early false-shutdown lesson)</td>
+        </tr>
+        <tr>
+          <td><strong>Imaging Bench</strong></td>
+          <td>WipeBench 3.0 Kiosk + Win11 Builder</td>
+          <td>Dell OptiPlex 5000 Linux Kiosk + Dell Precision 5470 Windows 11 builder + JMicron NVMe/SATA dock</td>
+          <td>Single-boot zero-WinPE NIST SP 800-88 erasure, 70s frozen-NVMe wipes, pure-Linux Win11 imaging, multi-vendor drivers</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="diagram-block">
+    <h2>Local AI Inference: From 29 tok/s to 319+ tok/s</h2>
+    <p class="muted">
+      Swapping the old 6-GPU Vega II / llama.cpp RPC setup for two Intel Arc Pro B70s running
+      <strong>b-line</strong> (C++20 / SYCL / ESIMD with tensor-parallelism over the Mac Pro's PLX switch
+      and DFlash2 speculative decoding) delivered an order-of-magnitude jump in real-world coding speed —
+      inside a single unprivileged Proxmox LXC.
+    </p>
+    <figure class="diagram-frame">
+      <img
+        src="/images/lab/bline-benchmarks.svg"
+        alt="Measured single-stream decode tokens per second on AI3 comparing b-line TP2 with DFlash2 at 371 tok/s int4, 319 tok/s int8 production, and 297 tok/s 27B dense against 50 tok/s llama.cpp SYCL and 10 to 29 tok/s legacy Vega II RPC"
+      />
+    </figure>
+  </section>
+
+  <section>
+    <h2>Core Stack Inside AI3</h2>
+    <div class="stack-grid">
+      <div class="stack-card">
+        <h3>Local AI &amp; Knowledge</h3>
+        <ul>
+          <li><strong>b-line Forge LXC:</strong> Dual-B70 GPU passthrough serving <code>forge</code> (Qwen4-35B-A3B int8 + DFlash2, ~319 tok/s, ~4.5k tok/s prefill) over an OpenAI-compatible API.</li>
+          <li><strong>brain-rag:</strong> Hybrid semantic + keyword search daemon indexing the lab's markdown wiki, postmortems, and runbooks in real time.</li>
+          <li><strong>Autonomous Coding Agents:</strong> Local coding agents, kanban automation, and MCP tool bridges powered by Forge.</li>
+        </ul>
+      </div>
+      <div class="stack-card">
+        <h3>Identity &amp; Endpoint Engineering</h3>
+        <ul>
+          <li><strong>Active Directory + Entra Cloud Sync:</strong> One domain owns Windows and Linux (SSSD/realmd with mapped low UIDs in unprivileged LXCs).</li>
+          <li><strong>ConfigMgr (SCCM) + PackageFoundry:</strong> Primary site server and AI-assisted application packaging pipeline.</li>
+          <li><strong>Zero-Touch Provisioning:</strong> GPO-deployed OpenSSH fleet keys, STIG hardening baselines, and automated Win11 golden-image testing.</li>
+        </ul>
+      </div>
+      <div class="stack-card">
+        <h3>Operations &amp; Remote Access</h3>
+        <ul>
+          <li><strong>Zero-Port Front Door:</strong> Outbound Cloudflare Tunnel + Access federated to Entra ID security groups — zero inbound firewall rules.</li>
+          <li><strong>Lab Cockpit Dashboard:</strong> Live Proxmox fleet state, Entra OIDC login, and browser terminals over passwordless Kerberos SSO.</li>
+          <li><strong>Signal Ops Bridge:</strong> Phone-driven lab operations, status checks, and photo intake directly into the jumpbox share.</li>
+        </ul>
+      </div>
+      <div class="stack-card">
+        <h3>Self-Hosted DevSecOps</h3>
+        <ul>
+          <li><strong>GitLab CE:</strong> Internal merge-request gates and automated push mirroring to public GitHub repos.</li>
+          <li><strong>Secrets Vault &amp; Syslog:</strong> Zero-dependency AES-256-GCM secrets vault, hash-chained audit trail, FTS5 syslog collector, and change tracking.</li>
+          <li><strong>WireGuard VPN:</strong> Native UDM Pro Max remote VPN for direct LAN access when SSH/SMB/API ports are needed.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How the Lab Evolved</h2>
+    <ol class="timeline">
+      <li>
+        <div class="tl-date">Jul 2026</div>
+        <div class="tl-body">
+          <strong>The Dual Mac Pro + 6-GPU RPC Era</strong> — Dell Precision 5820 ran Proxmox VE while two 2019 Mac Pros
+          pooled 4× Vega II MPX + 2× Arc Pro B70s (192 GB VRAM) over a direct 25G DAC to run Qwen3.5-397B at 10 tok/s.
+          (<a href="/blog/anatomy-of-the-fafo-lab/">Original tour</a>)
+        </div>
+      </li>
+      <li>
+        <div class="tl-date">Aug 2026</div>
+        <div class="tl-body">
+          <strong>Unified Identity &amp; Autonomous Forge</strong> — Active Directory + SSSD + Entra Cloud Sync + Cloudflare Access
+          brought one login to every host, and the first local coding Forge started shipping PRs behind an independent reviewer gate.
+          (<a href="/blog/how-the-fafo-lab-fits-together/">End-to-end tour</a> · <a href="/blog/the-forge-self-hosted-ai-coding-pipeline/">The Forge</a>)
+        </div>
+      </li>
+      <li>
+        <div class="tl-date">Oct 2026</div>
+        <div class="tl-body">
+          <strong>Proxmox Consolidates onto AI3</strong> — Every VM and LXC migrated onto the Mac Pro; the old Dell PVE tower retired,
+          leaving PBS as the dedicated nightly backup node.
+        </div>
+      </li>
+      <li>
+        <div class="tl-date">Dec 2026</div>
+        <div class="tl-body">
+          <strong>AI2 Retired, 480 GB RAM, Dual B70s &amp; b-line (319 tok/s)</strong> — Upgraded AI3 into the 4 TB Mac Pro chassis with
+          480 GB ECC RAM, Dell BOSS-S1 RAID1 boot, and dual 200 W-capped Intel Arc Pro B70s running <code>b-line</code>; shipped
+          <code>brain-rag</code>, FAFO Secrets Vault, and WipeBench 3.0.
+          (<a href="/blog/fafo-lab-2-single-mac-pro-bline/">Full consolidation write-up</a>)
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="doctrine">
+    <h2>Standing Lab Rules</h2>
+    <div class="doctrine-grid">
+      <div><strong>1 service = 1 LXC</strong><p class="muted">Unprivileged Debian container, DHCP + UniFi MAC reservation, clean blast radius.</p></div>
+      <div><strong>Secrets stay mode 600</strong><p class="muted">Never in git, never in the wiki; automated secret-scrub checks guard every public push.</p></div>
+      <div><strong>Write it down or it didn't happen</strong><p class="muted">Every change, benchmark, and postmortem lands in the markdown brain indexed by <code>brain-rag</code>.</p></div>
+      <div><strong>Verify before automating</strong><p class="muted">Monitor-only first on power/UPS and destructive paths; every benchmark comes with receipts.</p></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lab-hero {
+    padding: 2rem 0 1.75rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.75rem;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 0.55rem;
+  }
+  .lab-hero h1 { font-size: 2.25rem; max-width: 24ch; }
+  .lede { max-width: 72ch; color: var(--fg-muted); font-size: 1.05rem; margin: 0.75rem 0 1.35rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.25rem;
+  }
+  .stat-card {
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .stat-val {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.15;
+    font-family: var(--font-mono);
+  }
+  .stat-label { font-weight: 700; font-size: 0.94rem; color: var(--fg); }
+  .stat-sub { font-size: 0.8rem; color: var(--fg-faint); line-height: 1.35; }
+
+  .diagram-block { margin: 2.4rem 0; }
+  .diagram-frame {
+    margin: 1rem 0 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #0b1220;
+    box-shadow: var(--shadow-md);
+  }
+  .diagram-frame img { width: 100%; margin: 0; border: 0; box-shadow: none; }
+
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+    margin-top: 1rem;
+  }
+  .stack-card {
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.35rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .stack-card h3 { margin: 0 0 0.65rem; font-size: 1.1rem; color: var(--accent); }
+  .stack-card ul { margin: 0; padding-left: 1.15rem; display: grid; gap: 0.5rem; font-size: 0.94rem; }
+
+  .timeline {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    background: var(--bg-elev);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .tl-date {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--accent);
+    padding-top: 0.1rem;
+  }
+  .tl-body { font-size: 0.95rem; color: var(--fg-muted); }
+  .tl-body strong { color: var(--fg); }
+
+  .doctrine {
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    border-radius: var(--radius);
+  }
+  .doctrine h2 { margin-top: 0; }
+  .doctrine-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .doctrine-grid p { margin: 0.3rem 0 0; font-size: 0.88rem; }
+
+  @media (max-width: 900px) {
+    .stat-grid, .doctrine-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stack-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .stat-grid, .doctrine-grid { grid-template-columns: 1fr; }
+    .timeline li { grid-template-columns: 1fr; gap: 0.35rem; }
+  }
+</style>

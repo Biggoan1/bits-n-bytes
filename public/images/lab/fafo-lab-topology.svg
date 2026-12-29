@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 660" width="1160" height="660" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111c2d"/>
+    </linearGradient>
+    <linearGradient id="tealHdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0369a1"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="amberHdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#92400e"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="greenHdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#166534"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+    <linearGradient id="purpleHdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4338ca"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <filter id="sh" x="-4%" y="-5%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="1160" height="660" rx="16" fill="url(#bg)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="36" y="42" fill="#f1f5f9" font-size="22" font-weight="800">FAFO Lab — Consolidated Single-Node Architecture (Dec 2026)</text>
+  <text x="36" y="65" fill="#94a3b8" font-size="13.5">One 2019 Mac Pro hypervisor + AI box (480 GB ECC, dual Arc Pro B70s @ 319 tok/s), 10G jumbo storage fabric, nightly WoL PBS backups, zero open WAN ports.</text>
+
+  <!-- Row 1: Edge / Zero Trust / Core Network -->
+  <text x="36" y="98" fill="#38bdf8" font-size="11.5" font-weight="700" letter-spacing="1.2">EDGE, ZERO TRUST &amp; CORE NETWORKING</text>
+
+  <!-- Cloudflare Zero Trust -->
+  <g filter="url(#sh)">
+    <rect x="36" y="110" width="276" height="106" rx="10" fill="#162234" stroke="#38bdf8" stroke-width="1.3"/>
+    <rect x="36" y="110" width="276" height="28" rx="10" fill="url(#tealHdr)"/>
+    <rect x="36" y="126" width="276" height="12" fill="url(#tealHdr)"/>
+    <text x="50" y="129" fill="#fff" font-size="12.5" font-weight="700">Cloudflare Zero Trust Edge</text>
+    <text x="50" y="157" fill="#e2e8f0" font-size="12">• Outbound Tunnel (0 open WAN ports)</text>
+    <text x="50" y="176" fill="#cbd5e1" font-size="11.5">• Access federated to Entra ID SSO</text>
+    <text x="50" y="195" fill="#94a3b8" font-size="11.5">• AD group sync → instant web access</text>
+  </g>
+
+  <!-- Arrow CF <-> UDM -->
+  <line x1="312" y1="163" x2="352" y2="163" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)" marker-start="url(#arr)"/>
+
+  <!-- UDM Pro Max -->
+  <g filter="url(#sh)">
+    <rect x="358" y="110" width="270" height="106" rx="10" fill="#162234" stroke="#38bdf8" stroke-width="1.3"/>
+    <rect x="358" y="110" width="270" height="28" rx="10" fill="url(#tealHdr)"/>
+    <rect x="358" y="126" width="270" height="12" fill="url(#tealHdr)"/>
+    <text x="372" y="129" fill="#fff" font-size="12.5" font-weight="700">UniFi UDM Pro Max (Gateway)</text>
+    <text x="372" y="157" fill="#e2e8f0" font-size="12">• Segmented VLANs (House / Lab / IoT)</text>
+    <text x="372" y="176" fill="#cbd5e1" font-size="11.5">• DHCP reservations by MAC + AD DNS</text>
+    <text x="372" y="195" fill="#94a3b8" font-size="11.5">• WireGuard VPN (remote LAN access)</text>
+  </g>
+
+  <!-- Arrow UDM -> Switches -->
+  <line x1="628" y1="145" x2="668" y2="145" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="628" y1="184" x2="668" y2="184" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrAmber)"/>
+
+  <!-- Switching + 10G Fabric -->
+  <g filter="url(#sh)">
+    <rect x="674" y="110" width="450" height="106" rx="10" fill="#162234" stroke="#334155" stroke-width="1.3"/>
+    <rect x="684" y="120" width="210" height="86" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+    <text x="696" y="140" fill="#7dd3fc" font-size="12.5" font-weight="700">UniFi Switching (2.5G / 10G)</text>
+    <text x="696" y="160" fill="#e2e8f0" font-size="11.5">• USW Pro Max 16 Core</text>
+    <text x="696" y="177" fill="#cbd5e1" font-size="11.5">• USW Flex 2.5G PoE (Rack 2)</text>
+    <text x="696" y="194" fill="#94a3b8" font-size="11">• Native Lab VLAN on lab ports</text>
+
+    <rect x="904" y="120" width="210" height="86" rx="8" fill="#272013" stroke="#f59e0b" stroke-width="1"/>
+    <text x="916" y="140" fill="#fbbf24" font-size="12.5" font-weight="700">10G Jumbo Fabric (MTU 9000)</text>
+    <text x="916" y="160" fill="#e2e8f0" font-size="11.5">• 2× MikroTik CRS305 (10G SFP+)</text>
+    <text x="916" y="177" fill="#cbd5e1" font-size="11.5">• Dedicated /29 storage subnet</text>
+    <text x="916" y="194" fill="#94a3b8" font-size="11">• Line-rate 9.92 Gbps AI3 ↔ PBS</text>
+  </g>
+
+  <!-- Vertical Connectors down to Row 2 -->
+  <line x1="490" y1="216" x2="490" y2="262" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="1068" y1="216" x2="1068" y2="262" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrAmber)"/>
+  <line x1="1068" y1="238" x2="660" y2="238" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <line x1="660" y1="238" x2="660" y2="262" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#arrAmber)"/>
+  <text x="780" y="232" fill="#fbbf24" font-size="10.5" font-weight="600">10G MTU-9000 Backup Fabric</text>
+
+  <!-- Row 2: Main Compute (AI3) + Backups/Power/Bench -->
+  <text x="36" y="255" fill="#38bdf8" font-size="11.5" font-weight="700" letter-spacing="1.2">SOLE HYPERVISOR &amp; AI COMPUTE (AI3)</text>
+  <text x="822" y="255" fill="#4ade80" font-size="11.5" font-weight="700" letter-spacing="1.2">BACKUPS, POWER &amp; BENCH</text>
+
+  <!-- AI3 Big Container -->
+  <g filter="url(#sh)">
+    <rect x="36" y="268" width="762" height="362" rx="12" fill="#131e2e" stroke="#38bdf8" stroke-width="1.6"/>
+    <rect x="36" y="268" width="762" height="36" rx="12" fill="url(#tealHdr)"/>
+    <rect x="36" y="290" width="762" height="14" fill="url(#tealHdr)"/>
+    <text x="52" y="291" fill="#ffffff" font-size="14" font-weight="800">AI3 — 2019 Mac Pro (MacPro7,1) · Proxmox VE 9.2</text>
+    <text x="546" y="291" fill="#e0f2fe" font-size="11.5" font-weight="600">Kernel 6.17 pinned · 2× B70 @ 200W cap</text>
+
+    <!-- Hardware strip -->
+    <rect x="52" y="316" width="730" height="44" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+    <text x="66" y="335" fill="#7dd3fc" font-size="11.5" font-weight="700">CPU:</text>
+    <text x="98" y="335" fill="#e2e8f0" font-size="11.5">Xeon W-3265M (24c/48t)</text>
+    <text x="258" y="335" fill="#7dd3fc" font-size="11.5" font-weight="700">RAM:</text>
+    <text x="294" y="335" fill="#e2e8f0" font-size="11.5">480 GB DDR4-2933 ECC (768 GB ready)</text>
+    <text x="540" y="335" fill="#fbbf24" font-size="11.5" font-weight="700">GPUs:</text>
+    <text x="580" y="335" fill="#fef3c7" font-size="11.5" font-weight="600">2× Intel Arc Pro B70 (64 GB)</text>
+    <text x="66" y="352" fill="#94a3b8" font-size="10.5">Boot: Dell BOSS-S1 RAID1 (2× 120G SATA)  •  VM Pool: 4 TB Apple NVMe (3.57 TiB)  •  NICs: 2.5G/10G LAN + ConnectX-4 Lx 25G/10G</text>
+
+    <!-- Workload Grid (2x2 inside AI3) -->
+    <!-- Card 1: Local AI -->
+    <rect x="52" y="372" width="356" height="118" rx="9" fill="#1e1b2e" stroke="#818cf8" stroke-width="1.2"/>
+    <rect x="52" y="372" width="356" height="24" rx="9" fill="url(#purpleHdr)"/>
+    <rect x="52" y="386" width="356" height="10" fill="url(#purpleHdr)"/>
+    <text x="64" y="389" fill="#fff" font-size="11.5" font-weight="700">Local AI &amp; Knowledge (LXC + GPU Passthrough)</text>
+    <text x="64" y="414" fill="#e0e7ff" font-size="12" font-weight="700">b-line Forge (TP2 + DFlash2)</text>
+    <text x="64" y="432" fill="#c7d2fe" font-size="11.5">• Qwen4-35B-A3B int8 → ~319 tok/s (371 tok/s int4)</text>
+    <text x="64" y="449" fill="#cbd5e1" font-size="11.5">• OpenAI-compatible API feeding coding agents &amp; apps</text>
+    <text x="64" y="466" fill="#cbd5e1" font-size="11.5">• brain-rag: hybrid semantic + keyword markdown RAG</text>
+    <text x="64" y="481" fill="#94a3b8" font-size="10.5">• Personal assistants + automated code-review pipelines</text>
+
+    <!-- Card 2: Identity & Windows -->
+    <rect x="426" y="372" width="356" height="118" rx="9" fill="#162333" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="426" y="372" width="356" height="24" rx="9" fill="url(#tealHdr)"/>
+    <rect x="426" y="386" width="356" height="10" fill="url(#tealHdr)"/>
+    <text x="438" y="389" fill="#fff" font-size="11.5" font-weight="700">Identity &amp; Endpoint Engineering (Windows VMs)</text>
+    <text x="438" y="414" fill="#e0f2fe" font-size="12" font-weight="700">Active Directory + Entra Cloud Sync</text>
+    <text x="438" y="432" fill="#cbd5e1" font-size="11.5">• One domain owns Windows + Linux (SSSD / realmd)</text>
+    <text x="438" y="449" fill="#cbd5e1" font-size="11.5">• ConfigMgr (SCCM) site server + PackageFoundry</text>
+    <text x="438" y="466" fill="#cbd5e1" font-size="11.5">• GPO-deployed fleet OpenSSH &amp; hardening baselines</text>
+    <text x="438" y="481" fill="#94a3b8" font-size="10.5">• On-demand SQL Server + Win11 provisioning test VMs</text>
+
+    <!-- Card 3: Operations & Control Plane -->
+    <rect x="52" y="502" width="356" height="114" rx="9" fill="#172421" stroke="#22c55e" stroke-width="1.2"/>
+    <rect x="52" y="502" width="356" height="24" rx="9" fill="url(#greenHdr)"/>
+    <rect x="52" y="516" width="356" height="10" fill="url(#greenHdr)"/>
+    <text x="64" y="519" fill="#fff" font-size="11.5" font-weight="700">Operations &amp; AI Control Plane (LXCs)</text>
+    <text x="64" y="544" fill="#dcfce7" font-size="12" font-weight="700">Jumpbox + Lab Dashboard + Signal Ops</text>
+    <text x="64" y="562" fill="#cbd5e1" font-size="11.5">• Live fleet dashboard (Entra OIDC + Kerberos xterm)</text>
+    <text x="64" y="579" fill="#cbd5e1" font-size="11.5">• Signal bridge for phone-driven ops &amp; photo intake</text>
+    <text x="64" y="596" fill="#cbd5e1" font-size="11.5">• Shared Samba /brain &amp; /share + cloudflared daemon</text>
+
+    <!-- Card 4: DevSecOps & Internal Tools -->
+    <rect x="426" y="502" width="356" height="114" rx="9" fill="#241e14" stroke="#f59e0b" stroke-width="1.2"/>
+    <rect x="426" y="502" width="356" height="24" rx="9" fill="url(#amberHdr)"/>
+    <rect x="426" y="516" width="356" height="10" fill="url(#amberHdr)"/>
+    <text x="438" y="519" fill="#fff" font-size="11.5" font-weight="700">Self-Hosted DevSecOps (Unprivileged LXCs)</text>
+    <text x="438" y="544" fill="#fef3c7" font-size="12" font-weight="700">GitLab CE · Secrets Vault · Syslog</text>
+    <text x="438" y="562" fill="#cbd5e1" font-size="11.5">• GitLab CE (internal MR gates + GitHub push mirror)</text>
+    <text x="438" y="579" fill="#cbd5e1" font-size="11.5">• AES-256-GCM Secrets Vault + FTS5 Syslog (:514)</text>
+    <text x="438" y="596" fill="#cbd5e1" font-size="11.5">• 1 service = 1 Debian LXC + MAC DHCP reservation</text>
+  </g>
+
+  <!-- Right Column: PBS + UPS + WipeBench -->
+  <!-- PBS -->
+  <g filter="url(#sh)">
+    <rect x="822" y="268" width="302" height="122" rx="10" fill="#16231c" stroke="#22c55e" stroke-width="1.4"/>
+    <rect x="822" y="268" width="302" height="28" rx="10" fill="url(#greenHdr)"/>
+    <rect x="822" y="284" width="302" height="12" fill="url(#greenHdr)"/>
+    <text x="836" y="287" fill="#fff" font-size="12.5" font-weight="700">Proxmox Backup Server (PBS)</text>
+    <text x="836" y="315" fill="#dcfce7" font-size="11.5" font-weight="600">Dell Precision 5820 · 10G Jumbo Fabric</text>
+    <text x="836" y="334" fill="#cbd5e1" font-size="11.5">• Sleeps by day to save power</text>
+    <text x="836" y="352" fill="#cbd5e1" font-size="11.5">• Wakes nightly (02:50 WoL) for backups</text>
+    <text x="836" y="370" fill="#94a3b8" font-size="11">• Deduplicated VMs, LXCs &amp; PVE /etc DB</text>
+  </g>
+
+  <!-- APC UPS -->
+  <g filter="url(#sh)">
+    <rect x="822" y="406" width="302" height="102" rx="10" fill="#231c14" stroke="#f59e0b" stroke-width="1.4"/>
+    <rect x="822" y="406" width="302" height="28" rx="10" fill="url(#amberHdr)"/>
+    <rect x="822" y="422" width="302" height="12" fill="url(#amberHdr)"/>
+    <text x="836" y="425" fill="#fff" font-size="12.5" font-weight="700">APC Smart-UPS 2200 + NUT</text>
+    <text x="836" y="453" fill="#fef3c7" font-size="11.5" font-weight="600">Rack 2 Power (~360 W normal load)</text>
+    <text x="836" y="472" fill="#cbd5e1" font-size="11.5">• Protects AI3, PBS &amp; Rack-2 switching</text>
+    <text x="836" y="490" fill="#94a3b8" font-size="11">• Hardened NMC + NUT telemetry on AI3</text>
+  </g>
+
+  <!-- WipeBench Bench -->
+  <g filter="url(#sh)">
+    <rect x="822" y="524" width="302" height="106" rx="10" fill="#162234" stroke="#38bdf8" stroke-width="1.4"/>
+    <rect x="822" y="524" width="302" height="28" rx="10" fill="url(#tealHdr)"/>
+    <rect x="822" y="540" width="302" height="12" fill="url(#tealHdr)"/>
+    <text x="836" y="543" fill="#fff" font-size="12.5" font-weight="700">WipeBench 3.0 Imaging Bench</text>
+    <text x="836" y="571" fill="#e0f2fe" font-size="11.5" font-weight="600">Linux Kiosk + Windows Builder PC</text>
+    <text x="836" y="590" fill="#cbd5e1" font-size="11.5">• Zero-WinPE NIST 800-88 + Win11 sticks</text>
+    <text x="836" y="608" fill="#94a3b8" font-size="11">• Multi-vendor drivers &amp; AES-256 payloads</text>
+  </g>
+</svg>

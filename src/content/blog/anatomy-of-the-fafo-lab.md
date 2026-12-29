@@ -8,6 +8,8 @@ author: "JD"
 draft: false
 ---
 
+> **Update (Dec 2026):** This post captures the original July 2026 dual-Mac-Pro + 6-GPU RPC build. The lab has since consolidated onto **one 480 GB ECC Mac Pro running Proxmox VE + dual Intel Arc Pro B70s hitting 319 tok/s on `b-line`**. See the current [FAFO Lab Architecture page](/lab/) and the [FAFO Lab 2.0 consolidation write-up](/blog/fafo-lab-2-single-mac-pro-bline/) for what runs today.
+
 I call it the FAFO Lab, because that's the operating principle: mess around and find out. This week the finding-out peaked — the lab now runs **Qwen3.5-397B**, the largest open-weight Qwen in existence, entirely on GPUs, split across two 2019 Mac Pros over a 25-gigabit link. In a basement. This post is the tour of everything underneath that sentence.
 
 ## The cast

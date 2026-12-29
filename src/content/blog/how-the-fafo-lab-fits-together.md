@@ -8,6 +8,8 @@ author: "JD"
 draft: false
 ---
 
+> **Update (Dec 2026):** The identity, AD/SSSD, Entra Cloud Sync, and Cloudflare Zero Trust architecture below is still the spine of the lab — while the underlying compute has consolidated onto one 480 GB ECC Mac Pro running Proxmox VE + dual Arc Pro B70s at 319 tok/s (`b-line`) with `brain-rag` and nightly WoL PBS backups. See the live [FAFO Lab Architecture page](/lab/) and [FAFO Lab 2.0](/blog/fafo-lab-2-single-mac-pro-bline/) for the latest layout.
+
 Last time I wrote up the FAFO Lab, it was a hardware brag: two 2019 Mac Pros, six GPUs, a 25-gigabit link between them, and a 397B-parameter model running entirely on VRAM in a basement. That post — [Anatomy of the FAFO Lab](/blog/anatomy-of-the-fafo-lab/) — ended with a promise to come back and cover the *other* half: the identity and access stack that lets one account sign in from Windows to Linux to the web without a single password typed twice.
 
 This is that post. It's the tour from the bottom up — the boring, load-bearing layers that turn a pile of machines into a **system**. Networking, Proxmox, Active Directory, Cloudflare, and the AI that runs the whole thing. Very little of this is exotic on its own. The point is how the layers *stack*, and the few opinionated decisions that make the seams disappear.
