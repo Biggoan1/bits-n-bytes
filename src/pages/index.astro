@@ -14,25 +14,79 @@ const bbqPosts = (await getCollection('bbq', ({ data }) => !data.draft))
 
 const featured = posts.slice(0, 4);
 const recentBbq = bbqPosts.slice(0, 2);
+
+const flagshipProjects = [
+  {
+    name: 'WipeBench 3.0',
+    badge: 'MIT · Zero WinPE',
+    desc: 'Single-boot pure-Linux NIST 800-88 wipe & Windows 11 reimage appliance with a cross-platform Windows/Linux Kiosk UI and 70s frozen-NVMe wipes.',
+    href: 'https://github.com/Biggoan1/wipebench',
+    post: '/blog/wipebench-3-zero-winpe-cross-platform-kiosk/',
+  },
+  {
+    name: 'PackageFoundry',
+    badge: 'SCCM · AI Agent',
+    desc: 'Turns raw vendor installers into working ConfigMgr applications — silent wrappers, honest detection logic, content distribution, and deployments.',
+    href: 'https://github.com/Biggoan1/PackageFoundry',
+  },
+  {
+    name: 'VisualStudioInstallKit',
+    badge: 'PowerShell · MECM',
+    desc: 'Offline Visual Studio Pro/Enterprise layout deployment, updater, workload add-ins, and vswhere-backed SCCM detection templates.',
+    href: 'https://github.com/Biggoan1/VisualStudioInstallKit',
+    post: '/blog/deploying-visual-studio-via-sccm/',
+  },
+  {
+    name: 'IPChanger',
+    badge: 'WinForms · UAC',
+    desc: 'Self-elevating network config GUI gated to Network Configuration Operators — static IPv4 or DHCP without handing out local admin.',
+    href: 'https://github.com/Biggoan1/IPChanger',
+    post: '/blog/ipchanger-self-elevating-network-config-gui/',
+  },
+];
 ---
 <BaseLayout title={undefined} description={SITE_DESCRIPTION}>
-  <section class="hero">
+  <section class="home-hero">
+    <div class="hero-eyebrow">{SITE_TAGLINE}</div>
     <h1>Bits-N-Bytes</h1>
-    <p>{SITE_TAGLINE}</p>
-    <p class="muted intro">
+    <p class="intro">
       Field notes from the endpoint-engineering trenches — SCCM, Intune, PowerShell,
-      WinPE, packaging, the homelab, and the AI tooling that's starting to actually
-      help. No sponsored content. No filler.
+      zero-WinPE imaging, packaging, a single-Mac-Pro Proxmox homelab, and the local AI
+      stack that actually pulls its weight. No sponsored content. No filler.
     </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="/lab/">Explore the FAFO Lab →</a>
+      <a class="btn" href="/projects/">Open-Source Projects</a>
+      <a class="btn" href="/blog/">All {posts.length} Posts</a>
+    </div>
+
+    <div class="lab-strip" aria-label="Current lab snapshot">
+      <a class="strip-item" href="/lab/">
+        <span class="strip-val">319 tok/s</span>
+        <span class="strip-lbl">Local Forge (2× Arc Pro B70)</span>
+      </a>
+      <a class="strip-item" href="/lab/">
+        <span class="strip-val">480 GB ECC</span>
+        <span class="strip-lbl">Consolidated Mac Pro PVE</span>
+      </a>
+      <a class="strip-item" href="/blog/wipebench-3-zero-winpe-cross-platform-kiosk/">
+        <span class="strip-val">Zero WinPE</span>
+        <span class="strip-lbl">WipeBench 3.0 · 70s NVMe</span>
+      </a>
+      <a class="strip-item" href="/lab/">
+        <span class="strip-val">0 Open Ports</span>
+        <span class="strip-lbl">CF Tunnel + Entra SSO</span>
+      </a>
+    </div>
   </section>
 
-  {featured.length > 0 ? (
+  {featured.length > 0 && (
     <section>
       <div class="section-head">
         <h2>Latest posts</h2>
-        <a href="/blog/" class="faint">All posts →</a>
+        <a href="/blog/" class="faint">All {posts.length} posts →</a>
       </div>
-      <ul class="post-list">
+      <ul class="post-list post-grid">
         {featured.map((post) => (
           <PostCard
             href={`/blog/${post.id}/`}
@@ -45,12 +99,29 @@ const recentBbq = bbqPosts.slice(0, 2);
         ))}
       </ul>
     </section>
-  ) : (
-    <section class="empty-state">
-      <h2>Just getting started</h2>
-      <p class="muted">First posts landing soon. Check back.</p>
-    </section>
   )}
+
+  <section class="projects-section">
+    <div class="section-head">
+      <h2>Open-source projects</h2>
+      <a href="/projects/" class="faint">All projects →</a>
+    </div>
+    <div class="proj-grid">
+      {flagshipProjects.map((p) => (
+        <div class="mini-proj">
+          <div class="mini-proj-head">
+            <h3><a href={p.href} rel="noopener">{p.name}</a></h3>
+            <span class="pill">{p.badge}</span>
+          </div>
+          <p class="muted">{p.desc}</p>
+          <div class="mini-proj-links">
+            <a href={p.href} rel="noopener">GitHub →</a>
+            {p.post && <a href={p.post}>Write-up →</a>}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
 
   <section class="categories-section">
     <h2>Topics</h2>
@@ -72,7 +143,7 @@ const recentBbq = bbqPosts.slice(0, 2);
       <p class="muted bbq-intro">
         Same engineer, different fuel. Cook logs and opinions about live-fire cooking.
       </p>
-      <ul class="post-list">
+      <ul class="post-list post-grid">
         {recentBbq.map((post) => (
           <li class="post-card">
             <div class="meta">
@@ -90,37 +161,113 @@ const recentBbq = bbqPosts.slice(0, 2);
 </BaseLayout>
 
 <style>
-  .intro { max-width: 60ch; margin-top: 0.75rem; }
+  .home-hero {
+    padding: 2rem 0 2rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2.25rem;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.45rem;
+  }
+  .home-hero h1 { font-size: 2.65rem; margin-bottom: 0.6rem; }
+  .intro { max-width: 66ch; margin: 0 0 1.35rem; color: var(--fg-muted); font-size: 1.05rem; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-bottom: 1.75rem; }
+
+  .lab-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+  .strip-item {
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .strip-item:hover {
+    border-color: var(--accent);
+    border-bottom-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .strip-val {
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--accent);
+  }
+  .strip-lbl { font-size: 0.8rem; color: var(--fg-faint); }
+
   .section-head {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    margin: 2rem 0 1rem;
+    margin: 2.25rem 0 1rem;
   }
   .section-head h2 { margin: 0; }
-  .categories-section { margin-top: 3rem; }
+
+  .post-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .projects-section { margin-top: 2.75rem; }
+  .proj-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+  .mini-proj {
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    border-radius: var(--radius);
+    padding: 1.15rem 1.3rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .mini-proj:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .mini-proj-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+  .mini-proj h3 { margin: 0; font-size: 1.1rem; }
+  .mini-proj h3 a { color: var(--fg); border: 0; }
+  .mini-proj h3 a:hover { color: var(--accent); }
+  .mini-proj p { margin: 0; font-size: 0.9rem; flex: 1; }
+  .mini-proj-links { display: flex; gap: 1rem; font-size: 0.86rem; font-weight: 600; margin-top: 0.25rem; }
+
+  .categories-section { margin-top: 2.75rem; }
   .cat-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 0.75rem;
-    margin-top: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: 0.7rem;
+    margin-top: 0.9rem;
   }
   .cat-card {
     border: 1px solid var(--border);
     background: var(--bg-elev);
     border-radius: var(--radius);
-    padding: 0.85rem 1rem;
+    padding: 0.75rem 0.9rem;
     color: var(--fg);
     text-align: center;
-    transition: border-color 0.15s ease, color 0.15s ease;
+    font-size: 0.92rem;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
   }
-  .cat-card:hover { border-color: var(--accent); color: var(--accent); }
+  .cat-card:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
 
-  .empty-state { margin-top: 1.5rem; }
-  .empty-state h2 { margin-top: 0; }
-  .bbq-section { margin-top: 3rem; }
+  .bbq-section { margin-top: 2.75rem; }
   .bbq-intro { margin: -0.25rem 0 1rem; }
-  .card-title { margin: 0 0 0.35rem; font-size: 1.25rem; }
+  .card-title { margin: 0 0 0.35rem; font-size: 1.2rem; }
   .card-title a { color: var(--fg); border: 0; }
   .card-title a:hover { color: var(--accent); }
 
@@ -140,5 +287,14 @@ const recentBbq = bbqPosts.slice(0, 2);
       color: #fca5a5;
       border-color: rgba(248, 113, 113, 0.35);
     }
+  }
+
+  @media (max-width: 820px) {
+    .lab-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .post-grid, .proj-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .home-hero h1 { font-size: 2rem; }
+    .lab-strip { grid-template-columns: 1fr; }
   }
 </style>

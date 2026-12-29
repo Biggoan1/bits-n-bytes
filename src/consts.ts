@@ -1,7 +1,7 @@
 export const SITE_TITLE = 'Bits-N-Bytes';
-export const SITE_TAGLINE = 'Endpoint Engineering • Automation • AI Labs';
+export const SITE_TAGLINE = 'Endpoint Engineering • Homelab • Local AI';
 export const SITE_DESCRIPTION =
-  'Technical writing on SCCM, Intune, PowerShell, endpoint engineering, WinPE/imaging, packaging, homelab, and AI infrastructure.';
+  'Field notes on SCCM, Intune, PowerShell, zero-WinPE imaging, Proxmox homelabs, and fast local AI infrastructure.';
 export const SITE_URL = 'https://bits-n-bytes.org';
 export const SITE_AUTHOR = 'JD';
 
@@ -13,7 +13,8 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/in/john-dykstra-8698b217';
 export const NAV_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/blog/', label: 'Blog' },
-  { href: '/bbq/', label: 'BBQ' },
+  { href: '/lab/', label: 'Lab' },
   { href: '/projects/', label: 'Projects' },
+  { href: '/bbq/', label: 'BBQ' },
   { href: '/about/', label: 'About' },
 ] as const;
